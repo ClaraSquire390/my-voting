@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eee5d3">
+  <title>Голосование</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Голосование — на главную"><span class="brand-mark" aria-hidden="true">❧</span> Голосование</a>
+    <nav><a href="/">Комнаты</a><a href="/admin">Управление</a></nav>
+  </header>
+  <main>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="ornament" aria-hidden="true">❧</div>
+        <h1>Дебаты и голосование</h1>
+        <div class="hero-rule" aria-hidden="true"><span>✦</span></div>
+        <button id="share" class="button dark">Поделиться ссылкой</button>
+      </div>
+    </section>
+
+    <section class="content">
+      <div class="section-heading">
+        <h2>Комнаты дебатов <span id="room-count" class="count">0</span></h2>
+      </div>
+      <div id="room-list" class="room-grid" aria-live="polite"></div>
+      <div id="empty" class="empty" hidden>Комнат пока нет.</div>
+    </section>
+
+    <section class="timer-section">
+      <div><h2>Таймер</h2></div>
+      <div class="timer-card">
+        <div id="timer-display" class="timer-display">05:00</div>
+        <div class="timer-controls">
+          <label>Минуты <input id="minutes" type="number" min="0" max="999" value="5"></label>
+          <label>Секунды <input id="seconds" type="number" min="0" max="59" value="0"></label>
+          <button id="set-time" class="button outline">Установить</button>
+        </div>
+        <div class="timer-actions"><button id="timer-toggle" class="button dark">Начать отсчёт</button><button id="timer-reset" class="button outline">Сбросить</button></div>
+        <p class="timer-hint">Таймер работает только на этом устройстве.</p>
+      </div>
+    </section>
+
+    <section id="admin-section" class="admin-section" hidden>
+      <div class="section-heading"><h2>Управление</h2></div>
+      <form id="login-form" class="panel">
+        <h3>Вход администратора</h3>
+        <div class="form-row"><label>Пароль<input name="password" type="password" required autocomplete="current-password"></label><button class="button dark">Войти</button></div>
+      </form>
+      <div id="admin-panel" hidden>
+        <form id="room-form" class="panel">
+          <h3>Новая комната</h3>
+          <div class="form-grid"><label class="wide">Вопрос дебатов<input name="question" maxlength="200" required></label><label>Первый участник<input name="first" maxlength="200" required></label><label>Второй участник<input name="second" maxlength="200" required></label></div>
+          <button class="button dark">Создать комнату</button>
+        </form>
+        <div class="admin-actions"><button id="reset-votes" class="button danger">Сбросить все голоса</button><button id="logout" class="button outline">Выйти</button></div>
+      </div>
+    </section>
+  </main>
+  <footer aria-hidden="true">❧</footer>
+</body>
+</html>
